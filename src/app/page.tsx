@@ -8,23 +8,13 @@ import CopyEmailButton from "./components/CopyEmailButton";
 const featuredProjects = [
   {
     title: "Image Magic Pro",
-    type: "Browser image tool",
-    description: "Batch convert and edit images directly in the browser with Web APIs.",
+    type: "Image processing tool",
+    description: "Batch image conversion and editing with server-side processing and multi-file downloads.",
     image: "/img/image-magic-pro.webp",
     domain: "img.balavardhan.dev",
     live: "https://img.balavardhan.dev/",
     github: "https://github.com/vardhan12178/image-magic-pro",
-    tags: ["React", "Browser APIs", "Canvas API", "Web Workers"],
-  },
-  {
-    title: "FitTrack",
-    type: "Full-stack application",
-    description: "Track meals, workouts, and health metrics in one focused dashboard.",
-    image: "/img/fit-tracker-pro.webp",
-    domain: "fittracker.balavardhan.dev",
-    live: "https://fittracker.balavardhan.dev/",
-    github: "https://github.com/vardhan12178/Fitness-Tracker",
-    tags: ["React", "Node.js", "Express", "REST APIs"],
+    tags: ["Next.js", "Node.js", "Sharp"],
   },
 ];
 
@@ -32,43 +22,43 @@ const tools = [
   { title: "JWT Inspector", type: "Developer tool", description: "Decode, inspect, and validate JWTs in the browser.", live: "https://jwt.balavardhan.dev/", github: "https://github.com/vardhan12178/jwt-inspector" },
   { title: "Regex Lab", type: "Developer tool", description: "Test patterns live with match highlighting and fail hints.", live: "https://regex.balavardhan.dev/", github: "https://github.com/vardhan12178/regex-lab" },
   { title: "Diff Pro", type: "Developer tool", description: "Compare text or files side by side with clear merge controls.", live: "https://diff.balavardhan.dev/", github: "https://github.com/vardhan12178/Diff-Pro" },
-  { title: "MyIP Pro", type: "Network tool", description: "See public IP, location, ISP, and device details instantly.", live: "https://ip.balavardhan.dev/", github: "https://github.com/vardhan12178/myip-pro" },
-  { title: "Weatherly", type: "Weather app", description: "Search cities and view forecasts and daily weather details.", live: "https://weatherly.balavardhan.dev/", github: "https://github.com/vardhan12178/Node-Weather" },
 ];
 
 const experience = [
   {
     company: "HR Geckos",
-    role: "Full-stack developer",
+    role: "Full-Stack Developer",
     period: "Oct 2024 — Present",
     current: true,
-    scope: "Employee workflows, approvals, and billing integrations",
-    tags: ["React", "Node.js", "Express", "MongoDB", "Stripe API", "PDF Generation"],
+    scope: "Remote",
+    tags: ["React", "Node.js", "Express", "MySQL", "Stripe"],
     highlights: [
-      "Built an employee handbook application spanning database architecture and an accessible, responsive interface.",
-      "Implemented policy review and approval workflows with multi-role permissions, PDF handling, and acknowledgement tracking.",
-      "Integrated Stripe subscriptions, automated invoices, webhook reconciliation, and customer billing management.",
+      "Built a multi-tenant policy and handbook platform with approval workflows (Draft → Review → Approved), version diffing, PDF generation, and e-signature acknowledgement tracking.",
+      "Implemented role-based access for admins, reviewers, and employees, with audit trails for approvals and signatures.",
+      "Integrated Stripe subscriptions, Checkout, invoicing, and refunds, using signature-verified, idempotent webhooks and locking to prevent duplicate invoice numbers.",
+      "Built a rate-limited background email worker with distributed locking, exponential-backoff retries, and stalled-job recovery.",
     ],
   },
   {
-    company: "Tata Consultancy Services",
-    role: "Full-stack developer",
+    company: "Tata Consultancy Services (TCS)",
+    role: "Full-Stack Developer",
     period: "Dec 2021 — Jun 2024",
     current: false,
-    scope: "Reusable React interfaces, enterprise state management, and performance",
-    tags: ["React", "Redux Toolkit", "JavaScript (ES6+)", "REST APIs", "Performance Tuning"],
+    scope: "Reusable interfaces, dashboards, and performance",
+    tags: ["React", "Next.js", "TypeScript", "Redux", "REST APIs"],
     highlights: [
-      "Built reusable React interfaces and mission-critical business dashboards for enterprise clients.",
-      "Architected clean REST API integration layers using Redux and React custom hooks for predictable state flow.",
-      "Applied route lazy loading, bundle size reduction, and API caching strategies to boost page load speed.",
+      "Built reusable React and Next.js interfaces and dashboards integrated with REST APIs, managing complex application state with Redux and custom React Hooks.",
+      "Optimized client-side rendering and API efficiency via code splitting, lazy loading, memoization, and caching while delivering enhancements across stable production releases.",
     ],
   },
 ];
 
 const capabilities = [
-  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Redux Toolkit", "HTML5 / CSS3"] },
-  { label: "Backend & Data", items: ["Node.js", "Express", "MongoDB", "MySQL", "Redis", "REST APIs", "Authentication (JWT)"] },
-  { label: "Delivery & Tools", items: ["AWS", "Stripe API", "Git & GitHub", "Docker", "Postman", "CI/CD Workflows", "System Design"] },
+  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS"] },
+  { label: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT", "OAuth (Google Sign-In)", "RBAC", "Webhooks", "Socket.io"] },
+  { label: "AI/LLM", items: ["Gemini API", "Embeddings", "RAG", "Vector Search (MongoDB Atlas)", "Prompt Engineering", "Structured JSON Outputs"] },
+  { label: "Data & Cloud", items: ["MySQL", "PostgreSQL/Supabase", "MongoDB", "Redis", "AWS (S3, ECR, ECS)", "Docker", "Git"] },
+  { label: "Payments", items: ["Stripe", "Razorpay"] },
 ];
 
 export default function Home() {
@@ -84,7 +74,7 @@ export default function Home() {
             </div>
             <h1 className="hero-title">I build web products from interface to backend.</h1>
             <p className="hero-intro">
-              Full-stack developer with 4+ years across product and enterprise teams. I build high-performance web applications with React, Next.js, Node.js, and databases.
+              Full-stack developer with 4+ years of experience building production web apps with React, Next.js, Node.js, and TypeScript. Ships features end to end, including approval workflows, Stripe billing, secure authentication, and LLM features with the Gemini API (RAG, vector search, structured outputs).
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">View selected work <ArrowUpRight size={16} /></a>
@@ -99,7 +89,7 @@ export default function Home() {
             <div className="hero-proof" aria-label="Professional highlights">
               <span><strong>HR Geckos</strong><small>Current role &bull; Product team</small></span>
               <span><strong>Previously TCS</strong><small>2.5+ yrs enterprise experience</small></span>
-              <span><strong>Full-stack</strong><small>React &bull; Node &bull; TypeScript &bull; Cloud</small></span>
+              <span><strong>Full-stack</strong><small>React &bull; Node.js &bull; LLM/RAG</small></span>
             </div>
           </div>
 
@@ -112,7 +102,7 @@ export default function Home() {
             </div>
             <div className="hero-visual-caption">
               <span>Featured project</span>
-              <strong>VKart / Full-stack Commerce Application</strong>
+              <strong>VKart / AI Shopping Assistant &amp; E-commerce Platform</strong>
               <ArrowUpRight size={16} />
             </div>
           </Link>
@@ -125,28 +115,28 @@ export default function Home() {
                 <p className="eyebrow">01 <span>/</span> Selected work</p>
                 <h2>Products with a clear point of view.</h2>
               </div>
-              <p>From commerce workflows to browser engineering tools, these projects demonstrate end-to-end product ownership and clean system architecture.</p>
+              <p>From an AI-assisted commerce platform to focused developer tools, built end to end across interface, API, and data.</p>
             </div>
 
             <article className="featured-project" data-reveal>
               <div className="featured-copy">
                 <div className="project-heading">
                   <p className="project-index">Featured project</p>
-                  <span className="project-status">Flagship Full-stack Build</span>
+                  <span className="project-status">AI Shopping Assistant &amp; E-commerce Platform</span>
                 </div>
                 <h3>VKart</h3>
-                <p className="project-lead">A full-stack shopping platform with instant search, role-based authentication, admin inventory operations, Stripe payments, and order tracking.</p>
+                <p className="project-lead">A RAG shopping assistant built on Gemini embeddings and Atlas vector search, plus LLM review summaries, product comparison verdicts, and natural-language search converted into validated filters.</p>
                 <div className="project-tags">
-                  <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Stripe</span><span>Tailwind CSS</span>
+                  <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB (Atlas Vector Search)</span><span>Gemini API</span><span>Redis</span><span>Socket.io</span><span>Razorpay</span><span>AWS</span>
                 </div>
                 <dl className="project-signals">
                   <div>
-                    <dt>Product flow</dt>
-                    <dd>Discovery, cart, secure checkout, and real-time order lifecycle tracking in one unified interface.</dd>
+                    <dt>Commerce flow</dt>
+                    <dd>Catalog, cart, checkout with verified Razorpay payments, wallet, Redis caching, real-time order alerts, and an RBAC admin console.</dd>
                   </div>
                   <div>
-                    <dt>Architecture</dt>
-                    <dd>Role-aware JWT middleware, webhook payment reconciliation, and admin inventory controls.</dd>
+                    <dt>Security &amp; delivery</dt>
+                    <dd>Cookie-based JWT, Google Sign-In, optional TOTP 2FA, CSRF protection, and rate limiting; images on S3, deployed with Docker on AWS ECR/ECS.</dd>
                   </div>
                 </dl>
                 <div className="project-links">
@@ -197,7 +187,7 @@ export default function Home() {
           <div className="section-intro" data-reveal>
             <p className="eyebrow">02 <span>/</span> Experience</p>
             <h2>Professional work with end-to-end ownership.</h2>
-            <p className="section-note">4+ years building production applications across high-growth product teams and global enterprise environments.</p>
+            <p className="section-note">4+ years building production web apps across product and enterprise teams.</p>
           </div>
           <div className="experience-list">
             {experience.map((job) => (
@@ -257,8 +247,8 @@ export default function Home() {
             <h2>Clear interfaces, reliable delivery, and code teams can maintain.</h2>
           </div>
           <div className="about-content" data-reveal>
-            <p>I work across the interface, API, and database, breaking requirements into manageable steps and carrying features through implementation with strong product sense.</p>
-            <p>My recent work includes enterprise employee workflows, billing integrations, and independent web products. I am interested in full-time roles in Hyderabad or with remote teams.</p>
+            <p>I work across the interface, API, and database, shipping features end to end: approval workflows, Stripe billing, secure authentication, and LLM features with the Gemini API.</p>
+            <p>Based in Hyderabad, India. I am interested in full-time roles in Hyderabad or with remote teams.</p>
             <div className="capabilities">
               {capabilities.map((capability) => (
                 <div key={capability.label}>

@@ -29,29 +29,33 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
-  title: "Bala Vardhan | Full-stack Developer",
+  title: "Bala Vardhan Pula | Full-Stack Developer | React | Node.js | LLM/RAG",
   description:
-    "Bala Vardhan is a full-stack developer with 4+ years of experience building web products with React, Next.js, Node.js, and databases.",
+    "Full-stack developer with 4+ years of experience building production web apps with React, Next.js, Node.js, and TypeScript, including Stripe billing, secure authentication, and LLM features with the Gemini API.",
   keywords: [
-    "Bala Vardhan",
-    "Full-stack Engineer",
+    "Bala Vardhan Pula",
+    "Full-Stack Developer",
     "React Developer",
     "Next.js Developer",
     "Node.js Developer",
+    "LLM",
+    "RAG",
     "Hyderabad",
   ],
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Bala Vardhan",
-    title: "Bala Vardhan | Full-stack Developer",
-    description: "I build web products from interface to backend.",
+    siteName: "Bala Vardhan Pula",
+    title: "Bala Vardhan Pula | Full-Stack Developer | React | Node.js | LLM/RAG",
+    description:
+      "Full-stack developer with 4+ years of experience building production web apps with React, Next.js, Node.js, and TypeScript, including Stripe billing, secure authentication, and LLM features with the Gemini API.",
     images: [{ url: "/og-editorial.png", width: 1730, height: 909, alt: "Bala Vardhan, Full-stack Developer" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bala Vardhan | Full-stack Developer",
-    description: "I build web products from interface to backend.",
+    title: "Bala Vardhan Pula | Full-Stack Developer | React | Node.js | LLM/RAG",
+    description:
+      "Full-stack developer with 4+ years of experience building production web apps with React, Next.js, Node.js, and TypeScript, including Stripe billing, secure authentication, and LLM features with the Gemini API.",
     images: ["/og-editorial.png"],
   },
 };
@@ -104,7 +108,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Bala Vardhan Pula",
-              jobTitle: "Full-stack Engineer",
+              jobTitle: "Full-Stack Developer",
+              email: "mailto:balavardhanpula@gmail.com",
               url: siteUrl,
               address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
               sameAs: [
