@@ -96,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   <Linkedin size={17} />
                 </a>
                 <a
-                  href="https://github.com/vardhan12178"
+                  href="https://github.com/balavardhanpula"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
@@ -119,7 +119,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               url: siteUrl,
               address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
               sameAs: [
-                "https://github.com/vardhan12178",
+                "https://github.com/balavardhanpula",
                 "https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/",
               ],
             }),

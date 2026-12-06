@@ -24,7 +24,7 @@ export default function VKartCaseStudy() {
           <p className="eyebrow">Case study <span>/</span> AI Shopping Assistant &amp; E-commerce Platform</p>
           <h1>VKart</h1>
           <p className="case-intro">An e-commerce platform with a RAG shopping assistant, LLM-powered product features, verified Razorpay payments, real-time order alerts, and an RBAC admin console.</p>
-          <div className="case-actions"><a className="button button-primary" href="https://vkart.balavardhan.dev/" target="_blank" rel="noreferrer">Open live demo <ArrowUpRight size={16} /></a><a className="button button-secondary" href="https://github.com/vardhan12178/vkart" target="_blank" rel="noreferrer">Frontend code <Github size={15} /></a><a className="text-link" href="https://github.com/vardhan12178/backend" target="_blank" rel="noreferrer">Backend code <Github size={15} /></a></div>
+          <div className="case-actions"><a className="button button-primary" href="https://vkart.balavardhan.dev/" target="_blank" rel="noreferrer">Open live demo <ArrowUpRight size={16} /></a><a className="button button-secondary" href="https://github.com/balavardhanpula/vkart" target="_blank" rel="noreferrer">Frontend code <Github size={15} /></a><a className="text-link" href="https://github.com/balavardhanpula/backend" target="_blank" rel="noreferrer">Backend code <Github size={15} /></a></div>
           <div className="case-meta"><span><strong>Role</strong>Full-stack developer</span><span><strong>Scope</strong>Product, API, data, and integrations</span><span><strong>Stack</strong>React, Node.js, Express, MongoDB (Atlas Vector Search), Gemini API, Redis, Socket.io, Razorpay, AWS</span></div>
         </header>
 

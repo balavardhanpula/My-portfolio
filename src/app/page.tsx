@@ -13,15 +13,15 @@ const featuredProjects = [
     image: "/img/image-magic-pro.webp",
     domain: "img.balavardhan.dev",
     live: "https://img.balavardhan.dev/",
-    github: "https://github.com/vardhan12178/image-magic-pro",
+    github: "https://github.com/balavardhanpula/image-magic-pro",
     tags: ["Next.js", "Node.js", "Sharp"],
   },
 ];
 
 const tools = [
-  { title: "JWT Inspector", type: "Developer tool", description: "Decode, inspect, and validate JWTs in the browser.", live: "https://jwt.balavardhan.dev/", github: "https://github.com/vardhan12178/jwt-inspector" },
-  { title: "Regex Lab", type: "Developer tool", description: "Test patterns live with match highlighting and fail hints.", live: "https://regex.balavardhan.dev/", github: "https://github.com/vardhan12178/regex-lab" },
-  { title: "Diff Pro", type: "Developer tool", description: "Compare text or files side by side with clear merge controls.", live: "https://diff.balavardhan.dev/", github: "https://github.com/vardhan12178/Diff-Pro" },
+  { title: "JWT Inspector", type: "Developer tool", description: "Decode, inspect, and validate JWTs in the browser.", live: "https://jwt.balavardhan.dev/", github: "https://github.com/balavardhanpula/jwt-inspector" },
+  { title: "Regex Lab", type: "Developer tool", description: "Test patterns live with match highlighting and fail hints.", live: "https://regex.balavardhan.dev/", github: "https://github.com/balavardhanpula/regex-lab" },
+  { title: "Diff Pro", type: "Developer tool", description: "Compare text or files side by side with clear merge controls.", live: "https://diff.balavardhan.dev/", github: "https://github.com/balavardhanpula/Diff-Pro" },
 ];
 
 const experience = [
@@ -87,7 +87,7 @@ export default function Home() {
               <a className="button button-ghost" href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer">
                 <Linkedin size={15} /> LinkedIn <ArrowUpRight size={14} />
               </a>
-              <a className="button button-ghost" href="https://github.com/vardhan12178" target="_blank" rel="noreferrer">
+              <a className="button button-ghost" href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer">
                 <Github size={15} /> GitHub <ArrowUpRight size={14} />
               </a>
             </div>
@@ -149,7 +149,7 @@ export default function Home() {
                 <div className="project-links">
                   <Link className="button button-primary" href="/projects/vkart">Read case study <ArrowUpRight size={16} /></Link>
                   <a className="button button-secondary" href="https://vkart.balavardhan.dev/" target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>
-                  <a className="text-link" href="https://github.com/vardhan12178/vkart" target="_blank" rel="noreferrer">Source code <Github size={15} /></a>
+                  <a className="text-link" href="https://github.com/balavardhanpula/vkart" target="_blank" rel="noreferrer">Source code <Github size={15} /></a>
                 </div>
               </div>
               <div className="featured-visual"><VKartGallery /></div>
@@ -307,7 +307,7 @@ export default function Home() {
               <div className="contact-links">
                 <a href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} /></a>
                 <a href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer">LinkedIn <Linkedin size={15} /></a>
-                <a href="https://github.com/vardhan12178" target="_blank" rel="noreferrer">GitHub <Github size={15} /></a>
+                <a href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer">GitHub <Github size={15} /></a>
               </div>
             </div>
           </div>

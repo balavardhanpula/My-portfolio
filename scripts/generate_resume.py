@@ -209,7 +209,7 @@ def build_resume(output_path: Path):
             Paragraph(
                 '<link href="https://balavardhan.dev" color="#B95536">balavardhan.dev</link>'
                 ' &nbsp;|&nbsp; <link href="https://linkedin.com/in/bala-vardhan-pula-753b011b9" color="#606B7A">linkedin.com/in/bala-vardhan-pula-753b011b9</link>'
-                ' &nbsp;|&nbsp; <link href="https://github.com/vardhan12178" color="#606B7A">github.com/vardhan12178</link>',
+                ' &nbsp;|&nbsp; <link href="https://github.com/balavardhanpula" color="#606B7A">github.com/balavardhanpula</link>',
                 styles["contact"],
             ),
         ]

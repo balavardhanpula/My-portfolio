@@ -152,7 +152,7 @@ def build_story():
             "+91-9542312181 &nbsp;|&nbsp; balavardhanpula@gmail.com &nbsp;|&nbsp; Hyderabad, India<br/>"
             "Portfolio: https://balavardhan.dev &nbsp;|&nbsp; "
             "LinkedIn: linkedin.com/in/bala-vardhan-pula-753b011b9 &nbsp;|&nbsp; "
-            "GitHub: github.com/vardhan12178",
+            "GitHub: github.com/balavardhanpula",
             styles["Contact"],
         )
     )
