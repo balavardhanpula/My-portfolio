@@ -1,27 +1,33 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import Header from "./components/Header";
 import SmoothScroll from "./components/SmoothScroll";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 const siteUrl = "https://balavardhan.dev";
 
 export const viewport: Viewport = {
-  themeColor: "#f7f8fa",
+  themeColor: "#16130f",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const year = new Date().getFullYear();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${geist.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased">
         <Link className="skip-link" href="/#projects">Skip to projects</Link>
         <SmoothScroll>
@@ -73,8 +79,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <footer className="site-footer">
             <div className="section-shell footer-inner">
               <div>
-                <Link href="/#home" className="footer-name">Bala Vardhan</Link>
-                <p>Full-stack developer / Hyderabad</p>
+                <Link href="/#home" className="footer-name">Bala Vardhan Pula</Link>
+                <p>Full-Stack Developer, Hyderabad</p>
               </div>
               <p className="footer-note">© {year}</p>
               <div className="footer-links">

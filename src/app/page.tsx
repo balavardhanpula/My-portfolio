@@ -66,13 +66,18 @@ export default function Home() {
     <>
       <HomeMotion />
       <main>
+        <div className="hero-band">
         <section id="home" className="hero section-shell">
           <div className="hero-copy" data-reveal>
             <div className="hero-status-pill">
               <span className="status-dot" aria-hidden="true" />
               <span>Available for full-time roles</span>
             </div>
-            <h1 className="hero-title">I build web products from interface to backend.</h1>
+            <h1 className="hero-title">Bala Vardhan Pula</h1>
+            <div className="hero-role">
+              <p className="hero-tagline">Full-Stack Developer</p>
+              <p className="hero-stack">React · Node.js · LLM/RAG</p>
+            </div>
             <p className="hero-intro">
               Full-stack developer with 4+ years of experience building production web apps with React, Next.js, Node.js, and TypeScript. Ships features end to end, including approval workflows, Stripe billing, secure authentication, and LLM features with the Gemini API (RAG, vector search, structured outputs).
             </p>
@@ -89,7 +94,7 @@ export default function Home() {
             <div className="hero-proof" aria-label="Professional highlights">
               <span><strong>HR Geckos</strong><small>Current role &bull; Product team</small></span>
               <span><strong>Previously TCS</strong><small>2.5+ yrs enterprise experience</small></span>
-              <span><strong>Full-stack</strong><small>React &bull; Node.js &bull; LLM/RAG</small></span>
+              <span><strong>Hyderabad, India</strong><small>Open to remote teams</small></span>
             </div>
           </div>
 
@@ -98,6 +103,7 @@ export default function Home() {
               <div className="browser-chrome" aria-hidden="true">
                 <span /><span /><span /><small>vkart.balavardhan.dev</small>
               </div>
+              <span className="hero-visual-badge">RAG shopping assistant</span>
               <Image src="/img/vkart.webp" alt="VKart product catalogue interface" width={2880} height={1800} priority quality={85} sizes="(max-width: 900px) 100vw, 48vw" />
             </div>
             <div className="hero-visual-caption">
@@ -107,13 +113,14 @@ export default function Home() {
             </div>
           </Link>
         </section>
+        </div>
 
         <section id="projects" className="work-section">
           <div className="section-shell">
             <div className="section-intro-row" data-reveal>
               <div>
-                <p className="eyebrow">01 <span>/</span> Selected work</p>
-                <h2>Products with a clear point of view.</h2>
+                <p className="eyebrow">Selected work</p>
+                <h2>Products built end to end.</h2>
               </div>
               <p>From an AI-assisted commerce platform to focused developer tools, built end to end across interface, API, and data.</p>
             </div>
@@ -149,7 +156,7 @@ export default function Home() {
             </article>
 
             <div className="supporting-grid" aria-label="Supporting projects">
-              {featuredProjects.map((project, index) => (
+              {featuredProjects.map((project) => (
                 <article className="project-card" key={project.title} data-reveal>
                   <a className="project-card-image" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}>
                     <div className="browser-chrome" aria-hidden="true">
@@ -162,7 +169,7 @@ export default function Home() {
                   </a>
                   <div className="project-card-body">
                     <div className="project-heading">
-                      <p className="project-index">0{index + 2} <span>/</span> {project.type}</p>
+                      <p className="project-index">{project.type}</p>
                       <ArrowUpRight size={18} aria-hidden="true" />
                     </div>
                     <h3>{project.title}</h3>
@@ -183,9 +190,10 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="experience-band">
         <section id="experience" className="experience-section section-shell">
           <div className="section-intro" data-reveal>
-            <p className="eyebrow">02 <span>/</span> Experience</p>
+            <p className="eyebrow">Experience</p>
             <h2>Professional work with end-to-end ownership.</h2>
             <p className="section-note">4+ years building production web apps across product and enterprise teams.</p>
           </div>
@@ -214,19 +222,19 @@ export default function Home() {
             ))}
           </div>
         </section>
+        </div>
 
         <section id="tools" className="tools-section section-shell">
           <div className="section-intro-row" data-reveal>
             <div>
-              <p className="eyebrow">03 <span>/</span> More tools</p>
+              <p className="eyebrow">More tools</p>
               <h2>Small products, useful by design.</h2>
             </div>
             <p>Focused browser tools and developer utilities built to solve specific workflow friction with clean interfaces.</p>
           </div>
           <div className="tools-grid">
-            {tools.map((tool, index) => (
+            {tools.map((tool) => (
               <article className="tool-row" key={tool.title} data-reveal>
-                <span className="tool-number">0{index + 1}</span>
                 <div>
                   <p className="project-index">{tool.type}</p>
                   <h3>{tool.title}</h3>
@@ -243,7 +251,7 @@ export default function Home() {
 
         <section id="about" className="about-section section-shell">
           <div data-reveal>
-            <p className="eyebrow">04 <span>/</span> About &amp; Capabilities</p>
+            <p className="eyebrow">About &amp; skills</p>
             <h2>Clear interfaces, reliable delivery, and code teams can maintain.</h2>
           </div>
           <div className="about-content" data-reveal>
@@ -265,9 +273,27 @@ export default function Home() {
         </section>
 
         <section id="contact" className="contact-section">
+          <svg className="contact-motif" viewBox="0 0 200 300" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1">
+              <rect x="0.5" y="0.5" width="199" height="299" />
+              <line x1="100" y1="0" x2="100" y2="300" />
+              <line x1="0" y1="100" x2="200" y2="100" />
+              <line x1="0" y1="200" x2="200" y2="200" />
+              <path d="M0 0 A100 100 0 0 0 100 100" />
+              <path d="M200 200 A100 100 0 0 0 100 300" />
+              <clipPath id="motif-hatch"><rect x="100" y="100" width="100" height="100" /></clipPath>
+              <g clipPath="url(#motif-hatch)">
+                {Array.from({ length: 21 }, (_, i) => <line key={`h${i}`} x1={i * 10} y1="200" x2={100 + i * 10} y2="100" />)}
+              </g>
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line key={`v${i}`} x1={8 + i * 12} y1="200" x2={8 + i * 12} y2="300" />)}
+            </g>
+            <g fill="currentColor">
+              {Array.from({ length: 36 }, (_, i) => <circle key={`d${i}`} cx={112 + (i % 6) * 15} cy={12 + Math.floor(i / 6) * 15} r="1.2" />)}
+            </g>
+          </svg>
           <div className="section-shell contact-inner" data-reveal>
             <div>
-              <p className="eyebrow">05 <span>/</span> Contact</p>
+              <p className="eyebrow">Contact</p>
               <h2>Let&apos;s talk about the work your team is building.</h2>
               <p>Open to full-time engineering opportunities in Hyderabad and remote teams worldwide.</p>
             </div>
