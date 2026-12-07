@@ -5,5 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, changeFrequency: "monthly", priority: 1 },
     { url: `${baseUrl}/projects/vkart`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/projects/image-magic-pro`, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

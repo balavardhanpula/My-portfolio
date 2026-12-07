@@ -8,13 +8,14 @@ import CopyEmailButton from "./components/CopyEmailButton";
 const featuredProjects = [
   {
     title: "Image Magic Pro",
-    type: "Image processing tool",
-    description: "Batch image conversion and editing with server-side processing and multi-file downloads.",
+    type: "Private in-browser image studio",
+    description: "Compress to an exact file size, crop form photos, convert HEIC and AVIF, hide details, add watermarks, frame screenshots, and make PDFs and passport photo sheets. Everything runs in the browser, so files never leave the device.",
     image: "/img/image-magic-pro.webp",
     domain: "img.balavardhan.dev",
     live: "https://img.balavardhan.dev/",
     github: "https://github.com/balavardhanpula/image-magic-pro",
-    tags: ["Next.js", "Node.js", "Sharp"],
+    caseStudy: "/projects/image-magic-pro",
+    tags: ["Next.js", "TypeScript", "Canvas API", "WebAssembly", "pdf-lib"],
   },
 ];
 
@@ -179,6 +180,7 @@ export default function Home() {
                         {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
                       </div>
                       <div className="project-links">
+                        {project.caseStudy && <Link className="button button-primary button-sm" href={project.caseStudy}>Case study <ArrowUpRight size={14} /></Link>}
                         <a className="button button-secondary button-sm" href={project.live} target="_blank" rel="noreferrer">Live Demo <ArrowUpRight size={14} /></a>
                         <a className="text-link" href={project.github} target="_blank" rel="noreferrer">Source <Github size={14} /></a>
                       </div>
