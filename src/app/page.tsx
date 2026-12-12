@@ -17,6 +17,16 @@ const featuredProjects = [
     caseStudy: "/projects/image-magic-pro",
     tags: ["Next.js", "TypeScript", "Canvas API", "WebAssembly", "pdf-lib"],
   },
+  {
+    title: "Ping Pro",
+    type: "Network check-up in the browser",
+    description: "See your public IP, ISP and location on a 3D globe, then run a speed test with bufferbloat and responsiveness (RPM), a WebRTC leak and VPN check, a DNS benchmark and an IPv6 readiness test. No backend: it runs in the browser, and shared results stay in the link.",
+    image: "/img/ping-pro.webp",
+    domain: "ping.balavardhan.dev",
+    live: "https://ping.balavardhan.dev/",
+    github: "https://github.com/balavardhanpula/myip-pro",
+    tags: ["React", "TypeScript", "Vite", "WebRTC", "PWA"],
+  },
 ];
 
 const tools = [

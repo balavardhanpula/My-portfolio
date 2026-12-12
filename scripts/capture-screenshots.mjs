@@ -38,8 +38,8 @@ const shots = [
     settleMs: 2000,
   },
   {
-    name: "myip-pro",
-    url: "https://ip.balavardhan.dev/",
+    name: "ping-pro",
+    url: "https://ping.balavardhan.dev/",
     settleMs: 3500,
     minTextLength: 20,
   },
