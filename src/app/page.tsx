@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import HomeMotion from "./components/HomeMotion";
 import VKartGallery from "./components/VKartGallery";
+import WebhookBench from "./components/WebhookBench";
 import CopyEmailButton from "./components/CopyEmailButton";
 
 const featuredProjects = [
@@ -78,52 +79,20 @@ export default function Home() {
       <HomeMotion />
       <main>
         <div className="hero-band">
-        <section id="home" className="hero section-shell">
-          <div className="hero-copy" data-reveal>
-            <div className="hero-status-pill">
-              <span className="status-dot" aria-hidden="true" />
-              <span>Available for full-time roles</span>
-            </div>
-            <h1 className="hero-title">Bala Vardhan Pula</h1>
-            <div className="hero-role">
-              <p className="hero-tagline">Full-Stack Developer</p>
-              <p className="hero-stack">React · Node.js · LLM/RAG</p>
-            </div>
-            <p className="hero-intro">
-              Full-stack developer with 4+ years of experience building production web apps with React, Next.js, Node.js, and TypeScript. Ships features end to end, including approval workflows, Stripe billing, secure authentication, and LLM features with the Gemini API (RAG, vector search, structured outputs).
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#projects">View selected work <ArrowUpRight size={16} /></a>
-              <a className="button button-secondary" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
-              <a className="button button-ghost" href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer">
-                <Linkedin size={15} /> LinkedIn <ArrowUpRight size={14} />
-              </a>
-              <a className="button button-ghost" href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer">
-                <Github size={15} /> GitHub <ArrowUpRight size={14} />
-              </a>
-            </div>
-            <div className="hero-proof" aria-label="Professional highlights">
-              <span><strong>HR Geckos</strong><small>Current role &bull; Product team</small></span>
-              <span><strong>Previously TCS</strong><small>2.5+ yrs enterprise experience</small></span>
-              <span><strong>Hyderabad, India</strong><small>Open to remote teams</small></span>
-            </div>
-          </div>
-
-          <Link className="hero-visual" href="/projects/vkart" aria-label="Read the VKart case study">
-            <div className="hero-visual-frame">
-              <div className="browser-chrome" aria-hidden="true">
-                <span /><span /><span /><small>vkart.balavardhan.dev</small>
+          <section id="home" className="hero section-shell">
+            <div className="hero-copy">
+              <h1>I build web apps end to end. Try the hard parts.</h1>
+              <p className="hero-intro">
+                Full-stack developer in Hyderabad, with more than four years in React, Next.js and Node.js. This page is a bench: small models of problems I have solved at work, rebuilt here with sample data. Start with the billing webhook.
+              </p>
+              <div className="hero-actions">
+                <a className="hero-button" href="mailto:balavardhanpula@gmail.com">Email me</a>
+                <a className="hero-button hero-button-outline" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
               </div>
-              <span className="hero-visual-badge">RAG shopping assistant</span>
-              <Image src="/img/vkart.webp" alt="VKart product catalogue interface" width={2880} height={1800} priority quality={85} sizes="(max-width: 900px) 100vw, 48vw" />
+              <p className="hero-status">Open to full-time roles, Hyderabad or remote</p>
             </div>
-            <div className="hero-visual-caption">
-              <span>Featured project</span>
-              <strong>VKart / AI Shopping Assistant &amp; E-commerce Platform</strong>
-              <ArrowUpRight size={16} />
-            </div>
-          </Link>
-        </section>
+            <WebhookBench />
+          </section>
         </div>
 
         <section id="projects" className="work-section">

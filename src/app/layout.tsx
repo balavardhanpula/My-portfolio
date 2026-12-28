@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Geist, Host_Grotesk, JetBrains_Mono, Martian_Mono, Newsreader } from "next/font/google";
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import Header from "./components/Header";
@@ -24,10 +24,22 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-host",
+  display: "swap",
+});
+
+const martianMono = Martian_Mono({
+  subsets: ["latin"],
+  variable: "--font-martian",
+  display: "swap",
+});
+
 const siteUrl = "https://balavardhan.dev";
 
 export const viewport: Viewport = {
-  themeColor: "#16130f",
+  themeColor: "#ffc61a",
   width: "device-width",
   initialScale: 1,
 };
@@ -70,7 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const year = new Date().getFullYear();
 
   return (
-    <html lang="en" className={`${geist.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${geist.variable} ${newsreader.variable} ${jetbrainsMono.variable} ${hostGrotesk.variable} ${martianMono.variable}`}>
       <body className="antialiased">
         <Link className="skip-link" href="/#projects">Skip to projects</Link>
         <SmoothScroll>

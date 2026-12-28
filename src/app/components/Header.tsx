@@ -89,10 +89,10 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="header-inner section-shell">
-        <Link href="/#home" className="brand" aria-label="Bala Vardhan Pula, home">Bala Vardhan<span>.</span></Link>
+        <Link href="/#home" className="brand" aria-label="Bala Vardhan Pula, home">Bala Vardhan Pula</Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => <Link href={item.href} key={item.href} className={active === item.id ? "is-active" : undefined} aria-current={active === item.id ? "location" : undefined}>{item.label}</Link>)}
-          <a className="resume-link" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume <span>↗</span></a>
+          <a className="resume-link" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
         </nav>
         <button ref={toggleRef} type="button" className="mobile-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
       </div>
