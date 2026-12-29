@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
@@ -12,23 +11,36 @@ const navigation = [
   { label: "Contact", href: "/#contact" },
 ];
 
-/** The home page introduces itself in its own column, so it has no header. */
+/** On the home page the name appears once the large one has scrolled away, and the section in view is marked. */
 export default function Header() {
-  return usePathname() === "/" ? null : <SiteHeader />;
-}
-
-function SiteHeader() {
+  const home = usePathname() === "/";
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [past, setPast] = useState(false);
+  const [current, setCurrent] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 18);
+    if (!home) return;
+    const update = () => {
+      const beyondName = window.scrollY > window.innerHeight * 0.35;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      const reached = navigation.filter(({ href }) => {
+        const section = document.getElementById(href.slice(2));
+        return section && section.getBoundingClientRect().top < window.innerHeight * 0.4;
+      });
+      const inView = atEnd ? navigation[navigation.length - 1] : reached[reached.length - 1] ?? navigation[0];
+      setPast(beyondName);
+      setCurrent(beyondName ? inView.href : "");
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [home]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -70,18 +82,23 @@ function SiteHeader() {
   }, [open]);
 
   const closeMenu = () => setOpen(false);
+  const showName = !home || past || open;
+  const links = navigation.map((item) => (
+    <Link href={item.href} key={item.href} onClick={closeMenu} aria-current={home && current === item.href ? "location" : undefined}>{item.label}</Link>
+  ));
+  const resumeLink = <a className="resume-link" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>Resume</a>;
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-      <div className="header-inner section-shell">
-        <Link href="/#home" className="brand" aria-label="Bala Vardhan Pula, home">Bala Vardhan Pula</Link>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
-          <a className="resume-link" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
-        </nav>
-        <button ref={toggleRef} type="button" className="mobile-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+    <header className={`site-header${home ? " is-home" : ""}`}>
+      <div className="header-inner home-shell">
+        <div className={`brand${showName ? " shows-name" : ""}`}>
+          {home && <span aria-hidden={showName}>Hyderabad, India</span>}
+          <Link href="/#home" aria-hidden={!showName} tabIndex={showName ? undefined : -1}>Bala Vardhan Pula</Link>
+        </div>
+        <nav className="desktop-nav" aria-label="Primary navigation">{links}{resumeLink}</nav>
+        <button ref={toggleRef} type="button" className="mobile-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>{open ? "Close" : "Menu"}</button>
       </div>
-      {open && <div ref={drawerRef} id="mobile-navigation" className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"><nav aria-label="Mobile navigation">{navigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMenu}>{item.label}</Link>)}<a href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>Resume</a></nav></div>}
+      {open && <div ref={drawerRef} id="mobile-navigation" className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"><nav aria-label="Mobile navigation">{links}{resumeLink}</nav></div>}
     </header>
   );
 }

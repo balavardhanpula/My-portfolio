@@ -1,21 +1,16 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import Header from "./components/Header";
 import SiteFooter from "./components/SiteFooter";
 import SmoothScroll from "./components/SmoothScroll";
 
-const instrumentSans = Instrument_Sans({
+/** The width axis gives the very wide headlines and the plain body text from one file. */
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  axes: ["opsz"],
+  variable: "--font-archivo",
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -29,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = "https://balavardhan.dev";
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#1b1c1e",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,7 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const year = new Date().getFullYear();
 
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased">
         <Link className="skip-link" href="/#projects">Skip to projects</Link>
         <SmoothScroll>
