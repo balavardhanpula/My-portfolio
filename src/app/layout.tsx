@@ -1,20 +1,14 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Geist, Host_Grotesk, JetBrains_Mono, Martian_Mono, Newsreader } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import Header from "./components/Header";
 import SmoothScroll from "./components/SmoothScroll";
 
-const geist = Geist({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -24,22 +18,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const hostGrotesk = Host_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-host",
-  display: "swap",
-});
-
-const martianMono = Martian_Mono({
-  subsets: ["latin"],
-  variable: "--font-martian",
-  display: "swap",
-});
-
 const siteUrl = "https://balavardhan.dev";
 
 export const viewport: Viewport = {
-  themeColor: "#ffc61a",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -82,7 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const year = new Date().getFullYear();
 
   return (
-    <html lang="en" className={`${geist.variable} ${newsreader.variable} ${jetbrainsMono.variable} ${hostGrotesk.variable} ${martianMono.variable}`}>
+    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased">
         <Link className="skip-link" href="/#projects">Skip to projects</Link>
         <SmoothScroll>

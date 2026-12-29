@@ -2,32 +2,48 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import HomeMotion from "./components/HomeMotion";
-import VKartGallery from "./components/VKartGallery";
-import WebhookBench from "./components/WebhookBench";
+import SectionIndex from "./components/SectionIndex";
 import CopyEmailButton from "./components/CopyEmailButton";
 
-const featuredProjects = [
+const products = [
   {
+    id: "vkart",
+    title: "VKart",
+    description: "A store with an assistant that searches by meaning, recommends products and explains its pick. Payments, live orders and an admin console included.",
+    image: { src: "/img/vkart-ai.webp", width: 1389, height: 868, alt: "VKart store with its shopping assistant recommending phones" },
+    links: [
+      { label: "Live store", href: "https://vkart.balavardhan.dev/" },
+      { label: "Case study", href: "/projects/vkart" },
+      { label: "Source", href: "https://github.com/balavardhanpula/vkart" },
+    ],
+  },
+  {
+    id: "image-magic-pro",
     title: "Image Magic Pro",
-    type: "Private in-browser image studio",
-    description: "Compress to an exact file size, crop form photos, convert HEIC and AVIF, hide details, add watermarks, frame screenshots, and make PDFs and passport photo sheets. Everything runs in the browser, so files never leave the device.",
-    image: "/img/image-magic-pro.webp",
-    domain: "img.balavardhan.dev",
-    live: "https://img.balavardhan.dev/",
-    github: "https://github.com/balavardhanpula/image-magic-pro",
-    caseStudy: "/projects/image-magic-pro",
-    tags: ["Next.js", "TypeScript", "Canvas API", "WebAssembly", "pdf-lib"],
+    description: "Compress, crop and redact photos in the browser. Nothing is ever uploaded.",
+    image: { src: "/img/image-magic-pro.webp", width: 2880, height: 1800, alt: "Image Magic Pro comparing a photo before and after compression" },
+    links: [
+      { label: "Open the app", href: "https://img.balavardhan.dev/" },
+      { label: "Case study", href: "/projects/image-magic-pro" },
+      { label: "Source", href: "https://github.com/balavardhanpula/image-magic-pro" },
+    ],
   },
   {
+    id: "ping-pro",
     title: "Ping Pro",
-    type: "Network check-up in the browser",
-    description: "See your public IP, ISP and location on a 3D globe, then run a speed test with bufferbloat and responsiveness (RPM), a WebRTC leak and VPN check, a DNS benchmark and an IPv6 readiness test. No backend: it runs in the browser, and shared results stay in the link.",
-    image: "/img/ping-pro.webp",
-    domain: "ping.balavardhan.dev",
-    live: "https://ping.balavardhan.dev/",
-    github: "https://github.com/balavardhanpula/myip-pro",
-    tags: ["React", "TypeScript", "Vite", "WebRTC", "PWA"],
+    description: "A network check-up for speed, privacy and DNS, with no backend at all.",
+    image: { src: "/img/ping-pro.webp", width: 2880, height: 1800, alt: "Ping Pro showing connection scores and a globe" },
+    links: [
+      { label: "Run a check", href: "https://ping.balavardhan.dev/" },
+      { label: "Source", href: "https://github.com/balavardhanpula/myip-pro" },
+    ],
   },
+];
+
+const indexItems = [
+  ...products.map(({ id, title }) => ({ id, label: title })),
+  { id: "experience", label: "HR Geckos and TCS" },
+  { id: "tools", label: "Tools and skills" },
 ];
 
 const tools = [
@@ -78,98 +94,44 @@ export default function Home() {
     <>
       <HomeMotion />
       <main>
-        <div className="hero-band">
-          <section id="home" className="hero section-shell">
-            <div className="hero-copy">
-              <h1>I build web apps end to end. Try the hard parts.</h1>
-              <p className="hero-intro">
-                Full-stack developer in Hyderabad, with more than four years in React, Next.js and Node.js. This page is a bench: small models of problems I have solved at work, rebuilt here with sample data. Start with the billing webhook.
-              </p>
-              <div className="hero-actions">
-                <a className="hero-button" href="mailto:balavardhanpula@gmail.com">Email me</a>
-                <a className="hero-button hero-button-outline" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
-              </div>
-              <p className="hero-status">Open to full-time roles, Hyderabad or remote</p>
+        <div className="gallery">
+          <div id="home" className="intro">
+            <p className="intro-name">Bala Vardhan Pula</p>
+            <h1>I build web products from the first screen to the last invoice.</h1>
+            <p className="intro-text">Full-stack developer in Hyderabad working in React, Next.js and Node.js. Now at HR Geckos, previously TCS.</p>
+            <p className="intro-status">Open to full-time roles, here or remote.</p>
+            <div className="intro-actions">
+              <a className="pill pill-solid" href="mailto:balavardhanpula@gmail.com">Email me</a>
+              <a className="pill" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
             </div>
-            <WebhookBench />
-          </section>
-        </div>
-
-        <section id="projects" className="work-section">
-          <div className="section-shell">
-            <div className="section-intro-row" data-reveal>
-              <div>
-                <p className="eyebrow">Selected work</p>
-                <h2>Products built end to end.</h2>
-              </div>
-              <p>From an AI-assisted commerce platform to focused developer tools, built end to end across interface, API, and data.</p>
-            </div>
-
-            <article className="featured-project" data-reveal>
-              <div className="featured-copy">
-                <div className="project-heading">
-                  <p className="project-index">Featured project</p>
-                  <span className="project-status">AI Shopping Assistant &amp; E-commerce Platform</span>
-                </div>
-                <h3>VKart</h3>
-                <p className="project-lead">A RAG shopping assistant built on Gemini embeddings and Atlas vector search, plus LLM review summaries, product comparison verdicts, and natural-language search converted into validated filters.</p>
-                <div className="project-tags">
-                  <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB (Atlas Vector Search)</span><span>Gemini API</span><span>Redis</span><span>Socket.io</span><span>Razorpay</span><span>AWS</span>
-                </div>
-                <dl className="project-signals">
-                  <div>
-                    <dt>Commerce flow</dt>
-                    <dd>Catalog, cart, checkout with verified Razorpay payments, wallet, Redis caching, real-time order alerts, and an RBAC admin console.</dd>
-                  </div>
-                  <div>
-                    <dt>Security &amp; delivery</dt>
-                    <dd>Cookie-based JWT, Google Sign-In, optional TOTP 2FA, CSRF protection, and rate limiting; images on S3, deployed with Docker on AWS ECR/ECS.</dd>
-                  </div>
-                </dl>
-                <div className="project-links">
-                  <Link className="button button-primary" href="/projects/vkart">Read case study <ArrowUpRight size={16} /></Link>
-                  <a className="button button-secondary" href="https://vkart.balavardhan.dev/" target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>
-                  <a className="text-link" href="https://github.com/balavardhanpula/vkart" target="_blank" rel="noreferrer">Source code <Github size={15} /></a>
-                </div>
-              </div>
-              <div className="featured-visual"><VKartGallery /></div>
-            </article>
-
-            <div className="supporting-grid" aria-label="Supporting projects">
-              {featuredProjects.map((project) => (
-                <article className="project-card" key={project.title} data-reveal>
-                  <a className="project-card-image" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}>
-                    <div className="browser-chrome" aria-hidden="true">
-                      <span /><span /><span />
-                      <small>{project.domain}</small>
-                    </div>
-                    <div className="project-card-img-wrap">
-                      <Image src={project.image} alt={`${project.title} interface`} width={2880} height={1800} sizes="(max-width: 760px) 100vw, 50vw" />
-                    </div>
-                  </a>
-                  <div className="project-card-body">
-                    <div className="project-heading">
-                      <p className="project-index">{project.type}</p>
-                      <ArrowUpRight size={18} aria-hidden="true" />
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="project-card-footer">
-                      <div className="project-tags">
-                        {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                      </div>
-                      <div className="project-links">
-                        {project.caseStudy && <Link className="button button-primary button-sm" href={project.caseStudy}>Case study <ArrowUpRight size={14} /></Link>}
-                        <a className="button button-secondary button-sm" href={project.live} target="_blank" rel="noreferrer">Live Demo <ArrowUpRight size={14} /></a>
-                        <a className="text-link" href={project.github} target="_blank" rel="noreferrer">Source <Github size={14} /></a>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <SectionIndex items={indexItems} />
+            <div className="plain-links">
+              <a href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
-        </section>
+
+          <div id="projects" className="products">
+            {products.map((product, i) => (
+              <article id={product.id} className="product" key={product.id}>
+                <div className="product-stage">
+                  <Image {...product.image} alt={product.image.alt} sizes="(max-width: 960px) 86vw, 57vw" preload={i === 0} />
+                </div>
+                <div className="product-copy">
+                  <h2>{product.title}</h2>
+                  <div>
+                    <p>{product.description}</p>
+                    <div className="plain-links">
+                      {product.links.map(({ label, href }) => href.startsWith("/")
+                        ? <Link key={href} href={href} aria-label={`${product.title}: ${label}`}>{label}</Link>
+                        : <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${product.title}: ${label}`}>{label}</a>)}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
 
         <div className="experience-band">
         <section id="experience" className="experience-section section-shell">

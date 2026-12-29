@@ -1,48 +1,33 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
-  { label: "Work", href: "/#projects", id: "projects" },
-  { label: "Experience", href: "/#experience", id: "experience" },
-  { label: "About", href: "/#about", id: "about" },
-  { label: "Contact", href: "/#contact", id: "contact" },
+  { label: "Work", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-const sectionIds = ["home", ...navigation.map((item) => item.id)];
-
+/** The home page introduces itself in its own column, so it has no header. */
 export default function Header() {
+  return usePathname() === "/" ? null : <SiteHeader />;
+}
+
+function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("home");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const update = () => {
-      setScrolled(window.scrollY > 18);
-      const doc = document.documentElement;
-      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 120) {
-        setActive("contact");
-        return;
-      }
-      const marker = window.scrollY + window.innerHeight * 0.3;
-      let current = "home";
-      for (const id of sectionIds) {
-        const element = document.getElementById(id);
-        if (element && element.offsetTop <= marker) current = id;
-      }
-      setActive(current);
-    };
+    const update = () => setScrolled(window.scrollY > 18);
     update();
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   useEffect(() => {
@@ -91,12 +76,12 @@ export default function Header() {
       <div className="header-inner section-shell">
         <Link href="/#home" className="brand" aria-label="Bala Vardhan Pula, home">Bala Vardhan Pula</Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {navigation.map((item) => <Link href={item.href} key={item.href} className={active === item.id ? "is-active" : undefined} aria-current={active === item.id ? "location" : undefined}>{item.label}</Link>)}
+          {navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
           <a className="resume-link" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
         </nav>
         <button ref={toggleRef} type="button" className="mobile-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
       </div>
-      {open && <div ref={drawerRef} id="mobile-navigation" className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"><nav aria-label="Mobile navigation">{navigation.map((item) => <Link href={item.href} key={item.href} className={active === item.id ? "is-active" : undefined} onClick={closeMenu}>{item.label}</Link>)}<a href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>Resume <span>↗</span></a></nav></div>}
+      {open && <div ref={drawerRef} id="mobile-navigation" className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"><nav aria-label="Mobile navigation">{navigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMenu}>{item.label}</Link>)}<a href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>Resume</a></nav></div>}
     </header>
   );
 }
