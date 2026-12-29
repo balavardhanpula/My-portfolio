@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 
 export type IndexItem = { id: string; label: string };
 
-/** Links to the page's sections; the one crossing the middle of the screen is marked. */
+/** Links to the page's sections; the one crossing a line just above mid-screen is marked. */
 export default function SectionIndex({ items }: { items: IndexItem[] }) {
   const [current, setCurrent] = useState(items[0]?.id);
 
   useEffect(() => {
-    // Shrinks the observed area to a thin line at mid-screen, so at most one section matches.
+    // Shrinks the observed area to a thin line just above mid-screen, so at most one section matches.
     const observer = new IntersectionObserver((entries) => {
       const hit = entries.find((entry) => entry.isIntersecting);
       if (hit) setCurrent(hit.target.id);
-    }, { rootMargin: "-45% 0px -54% 0px" });
+    }, { rootMargin: "-40% 0px -59% 0px" });
 
     for (const { id } of items) {
       const section = document.getElementById(id);

@@ -1,9 +1,9 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
 import Header from "./components/Header";
+import SiteFooter from "./components/SiteFooter";
 import SmoothScroll from "./components/SmoothScroll";
 
 const instrumentSans = Instrument_Sans({
@@ -12,10 +12,18 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  axes: ["opsz"],
+  display: "swap",
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
 });
 
 const siteUrl = "https://balavardhan.dev";
@@ -64,42 +72,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const year = new Date().getFullYear();
 
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${instrumentSans.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased">
         <Link className="skip-link" href="/#projects">Skip to projects</Link>
         <SmoothScroll>
           <Header />
           {children}
-          <footer className="site-footer">
-            <div className="section-shell footer-inner">
-              <div>
-                <Link href="/#home" className="footer-name">Bala Vardhan Pula</Link>
-                <p>Full-Stack Developer, Hyderabad</p>
-              </div>
-              <p className="footer-note">© {year}</p>
-              <div className="footer-links">
-                <a href="mailto:balavardhanpula@gmail.com" aria-label="Email">
-                  <Mail size={17} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={17} />
-                </a>
-                <a
-                  href="https://github.com/balavardhanpula"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                >
-                  <Github size={17} />
-                </a>
-              </div>
-            </div>
-          </footer>
+          <SiteFooter year={year} />
         </SmoothScroll>
         <script
           type="application/ld+json"

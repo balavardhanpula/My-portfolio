@@ -1,260 +1,216 @@
+import type { Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import HomeMotion from "./components/HomeMotion";
-import SectionIndex from "./components/SectionIndex";
 import CopyEmailButton from "./components/CopyEmailButton";
+import SectionIndex from "./components/SectionIndex";
+
+const resume = "/Bala_Vardhan_Resume.pdf";
+const email = "balavardhanpula@gmail.com";
+const linkedIn = "https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/";
+const github = "https://github.com/balavardhanpula";
+
+/** The introduction sits at the top of the screen on phones, so the browser bar matches it. */
+export const viewport: Viewport = { themeColor: "#16130f" };
 
 const products = [
   {
     id: "vkart",
     title: "VKart",
-    description: "A store with an assistant that searches by meaning, recommends products and explains its pick. Payments, live orders and an admin console included.",
+    summary: "AI shopping assistant and store",
+    description: "I designed and built all of it. Gemini embeddings and Atlas vector search find products by meaning, and keyword search takes over when the model is slow or down.",
+    stack: "React, Node.js, Express, MongoDB, Redis, Razorpay, AWS",
     image: { src: "/img/vkart-ai.webp", width: 1389, height: 868, alt: "VKart store with its shopping assistant recommending phones" },
     links: [
-      { label: "Live store", href: "https://vkart.balavardhan.dev/" },
       { label: "Case study", href: "/projects/vkart" },
-      { label: "Source", href: "https://github.com/balavardhanpula/vkart" },
+      { label: "Live store", href: "https://vkart.balavardhan.dev/" },
+      { label: "Source", href: `${github}/vkart` },
     ],
   },
   {
     id: "image-magic-pro",
     title: "Image Magic Pro",
-    description: "Compress, crop and redact photos in the browser. Nothing is ever uploaded.",
+    summary: "Photo studio that never uploads",
+    description: "I rebuilt a server app to run fully in the browser. It searches for the highest quality that fits a limit such as 50 KB, and one pipeline drives both preview and download.",
+    stack: "Next.js, TypeScript, Canvas API, WebAssembly, pdf-lib",
     image: { src: "/img/image-magic-pro.webp", width: 2880, height: 1800, alt: "Image Magic Pro comparing a photo before and after compression" },
     links: [
-      { label: "Open the app", href: "https://img.balavardhan.dev/" },
       { label: "Case study", href: "/projects/image-magic-pro" },
-      { label: "Source", href: "https://github.com/balavardhanpula/image-magic-pro" },
+      { label: "Open the app", href: "https://img.balavardhan.dev/" },
+      { label: "Source", href: `${github}/image-magic-pro` },
     ],
   },
   {
     id: "ping-pro",
     title: "Ping Pro",
-    description: "A network check-up for speed, privacy and DNS, with no backend at all.",
+    summary: "Network check-up with no backend",
+    description: "It measures speed under load, WebRTC leaks, DNS speed and IPv6 readiness from the browser. Shared results travel inside the link itself.",
+    stack: "React, TypeScript, Vite, WebRTC, PWA",
     image: { src: "/img/ping-pro.webp", width: 2880, height: 1800, alt: "Ping Pro showing connection scores and a globe" },
     links: [
       { label: "Run a check", href: "https://ping.balavardhan.dev/" },
-      { label: "Source", href: "https://github.com/balavardhanpula/myip-pro" },
+      { label: "Source", href: `${github}/myip-pro` },
     ],
   },
+];
+
+const jobs = [
+  {
+    company: "HR Geckos",
+    role: "Full-stack developer, remote",
+    period: "October 2024 to now",
+    summary: "A multi-tenant platform where companies draft policies, approve them and collect signatures.",
+    highlights: [
+      "Approval workflow with version diffs, PDF generation, role-based access and an audit trail.",
+      "Stripe subscriptions, invoices and refunds, with verified webhooks and locking to prevent duplicate invoice numbers.",
+      "A background email worker with locking, retries and recovery for stalled jobs.",
+    ],
+    stack: "React, Node.js, Express, MySQL, Stripe",
+  },
+  {
+    company: "Tata Consultancy Services",
+    role: "Full-stack developer",
+    period: "December 2021 to June 2024",
+    summary: "Reusable React and Next.js interfaces and dashboards on REST APIs, with complex state in Redux.",
+    highlights: ["Faster pages through code splitting, lazy loading, memoization and caching."],
+    stack: "React, Next.js, TypeScript, Redux, REST APIs",
+  },
+];
+
+const skills = [
+  { label: "Frontend", items: "React, Next.js, TypeScript, JavaScript, Redux, Tailwind CSS" },
+  { label: "Backend", items: "Node.js, Express, REST APIs, JWT, OAuth (Google Sign-In), RBAC, Webhooks, Socket.io" },
+  { label: "AI/LLM", items: "Gemini API, Embeddings, RAG, Vector Search (MongoDB Atlas), Prompt Engineering, Structured JSON Outputs" },
+  { label: "Data & Cloud", items: "MySQL, PostgreSQL/Supabase, MongoDB, Redis, AWS (S3, ECR, ECS), Docker, Git" },
+  { label: "Payments", items: "Stripe, Razorpay" },
+];
+
+const tools = [
+  { title: "JWT Inspector", description: "Decode and validate tokens.", live: "https://jwt.balavardhan.dev/", source: `${github}/jwt-inspector` },
+  { title: "Regex Lab", description: "Test patterns with live matches.", live: "https://regex.balavardhan.dev/", source: `${github}/regex-lab` },
+  { title: "Diff Pro", description: "Compare and merge text or files.", live: "https://diff.balavardhan.dev/", source: `${github}/Diff-Pro` },
 ];
 
 const indexItems = [
   ...products.map(({ id, title }) => ({ id, label: title })),
-  { id: "experience", label: "HR Geckos and TCS" },
-  { id: "tools", label: "Tools and skills" },
-];
-
-const tools = [
-  { title: "JWT Inspector", type: "Developer tool", description: "Decode, inspect, and validate JWTs in the browser.", live: "https://jwt.balavardhan.dev/", github: "https://github.com/balavardhanpula/jwt-inspector" },
-  { title: "Regex Lab", type: "Developer tool", description: "Test patterns live with match highlighting and fail hints.", live: "https://regex.balavardhan.dev/", github: "https://github.com/balavardhanpula/regex-lab" },
-  { title: "Diff Pro", type: "Developer tool", description: "Compare text or files side by side with clear merge controls.", live: "https://diff.balavardhan.dev/", github: "https://github.com/balavardhanpula/Diff-Pro" },
-];
-
-const experience = [
-  {
-    company: "HR Geckos",
-    role: "Full-Stack Developer",
-    period: "Oct 2024 — Present",
-    current: true,
-    scope: "Remote",
-    tags: ["React", "Node.js", "Express", "MySQL", "Stripe"],
-    highlights: [
-      "Built a multi-tenant policy and handbook platform with approval workflows (Draft → Review → Approved), version diffing, PDF generation, and e-signature acknowledgement tracking.",
-      "Implemented role-based access for admins, reviewers, and employees, with audit trails for approvals and signatures.",
-      "Integrated Stripe subscriptions, Checkout, invoicing, and refunds, using signature-verified, idempotent webhooks and locking to prevent duplicate invoice numbers.",
-      "Built a rate-limited background email worker with distributed locking, exponential-backoff retries, and stalled-job recovery.",
-    ],
-  },
-  {
-    company: "Tata Consultancy Services (TCS)",
-    role: "Full-Stack Developer",
-    period: "Dec 2021 — Jun 2024",
-    current: false,
-    scope: "Reusable interfaces, dashboards, and performance",
-    tags: ["React", "Next.js", "TypeScript", "Redux", "REST APIs"],
-    highlights: [
-      "Built reusable React and Next.js interfaces and dashboards integrated with REST APIs, managing complex application state with Redux and custom React Hooks.",
-      "Optimized client-side rendering and API efficiency via code splitting, lazy loading, memoization, and caching while delivering enhancements across stable production releases.",
-    ],
-  },
-];
-
-const capabilities = [
-  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS"] },
-  { label: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT", "OAuth (Google Sign-In)", "RBAC", "Webhooks", "Socket.io"] },
-  { label: "AI/LLM", items: ["Gemini API", "Embeddings", "RAG", "Vector Search (MongoDB Atlas)", "Prompt Engineering", "Structured JSON Outputs"] },
-  { label: "Data & Cloud", items: ["MySQL", "PostgreSQL/Supabase", "MongoDB", "Redis", "AWS (S3, ECR, ECS)", "Docker", "Git"] },
-  { label: "Payments", items: ["Stripe", "Razorpay"] },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills and tools" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Home() {
   return (
     <>
-      <HomeMotion />
-      <main>
-        <div className="gallery">
-          <div id="home" className="intro">
-            <p className="intro-name">Bala Vardhan Pula</p>
-            <h1>I build web products from the first screen to the last invoice.</h1>
-            <p className="intro-text">Full-stack developer in Hyderabad working in React, Next.js and Node.js. Now at HR Geckos, previously TCS.</p>
-            <p className="intro-status">Open to full-time roles, here or remote.</p>
+      <nav className="phone-bar" aria-label="Primary navigation">
+        <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href={resume} target="_blank" rel="noreferrer">Resume</a>
+      </nav>
+      <main className="split">
+        <div id="home" className="intro-panel">
+          <div className="intro">
+            <h1>Bala Vardhan Pula</h1>
+            <p className="intro-role">Full-stack developer, 4+ years</p>
+            <p className="intro-text">I build production web apps in React, Next.js, Node.js and TypeScript. At HR Geckos I built approval workflows, e&#8209;signature tracking and Stripe billing. My own store, VKart, has a RAG shopping assistant.</p>
+            <p>Open to full-time roles in Hyderabad or remote.</p>
             <div className="intro-actions">
-              <a className="pill pill-solid" href="mailto:balavardhanpula@gmail.com">Email me</a>
-              <a className="pill" href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+              <a className="pill pill-solid" href={resume} target="_blank" rel="noreferrer">Resume</a>
+              <a className="pill" href={`mailto:${email}`}>Email me</a>
             </div>
             <SectionIndex items={indexItems} />
             <div className="plain-links">
-              <a href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer">GitHub</a>
+              <a href={linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href={github} target="_blank" rel="noreferrer">GitHub</a>
             </div>
-          </div>
-
-          <div id="projects" className="products">
-            {products.map((product, i) => (
-              <article id={product.id} className="product" key={product.id}>
-                <div className="product-stage">
-                  <Image {...product.image} alt={product.image.alt} sizes="(max-width: 960px) 86vw, 57vw" preload={i === 0} />
-                </div>
-                <div className="product-copy">
-                  <h2>{product.title}</h2>
-                  <div>
-                    <p>{product.description}</p>
-                    <div className="plain-links">
-                      {product.links.map(({ label, href }) => href.startsWith("/")
-                        ? <Link key={href} href={href} aria-label={`${product.title}: ${label}`}>{label}</Link>
-                        : <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${product.title}: ${label}`}>{label}</a>)}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
 
-        <div className="experience-band">
-        <section id="experience" className="experience-section section-shell">
-          <div className="section-intro" data-reveal>
-            <p className="eyebrow">Experience</p>
-            <h2>Professional work with end-to-end ownership.</h2>
-            <p className="section-note">4+ years building production web apps across product and enterprise teams.</p>
-          </div>
-          <div className="experience-list">
-            {experience.map((job) => (
-              <article className="experience-item" key={job.company} data-reveal>
-                <div className="experience-title">
-                  <div>
-                    <div className="company-header">
-                      <h3>{job.company}</h3>
-                      {job.current && <span className="current-badge">Current Role</span>}
-                    </div>
-                    <p className="experience-role">{job.role} <span>/</span> {job.scope}</p>
-                  </div>
-                  <time>{job.period}</time>
-                </div>
-                <div className="experience-tags">
-                  {job.tags.map((t) => <span key={t} className="experience-tag">{t}</span>)}
-                </div>
-                <ul>
-                  {job.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-        </div>
-
-        <section id="tools" className="tools-section section-shell">
-          <div className="section-intro-row" data-reveal>
-            <div>
-              <p className="eyebrow">More tools</p>
-              <h2>Small products, useful by design.</h2>
-            </div>
-            <p>Focused browser tools and developer utilities built to solve specific workflow friction with clean interfaces.</p>
-          </div>
-          <div className="tools-grid">
-            {tools.map((tool) => (
-              <article className="tool-row" key={tool.title} data-reveal>
+        <div id="projects" className="content">
+          {products.map((product, i) => (
+            <article id={product.id} key={product.id}>
+              <div className="product-stage">
+                <Image {...product.image} alt={product.image.alt} sizes="(max-width: 960px) 80vw, 54vw" preload={i === 0} />
+              </div>
+              <div className="pair">
                 <div>
-                  <p className="project-index">{tool.type}</p>
-                  <h3>{tool.title}</h3>
-                  <p>{tool.description}</p>
+                  <h2>{product.title}</h2>
+                  <p className="muted">{product.summary}</p>
                 </div>
-                <div className="tool-links">
-                  <a className="text-link" href={tool.live} target="_blank" rel="noreferrer">Live <ArrowUpRight size={14} /></a>
-                  <a className="text-link" href={tool.github} target="_blank" rel="noreferrer">Code <Github size={14} /></a>
+                <div>
+                  <p>{product.description}</p>
+                  <p className="stack">{product.stack}</p>
+                  <div className="plain-links">
+                    {product.links.map(({ label, href }) => href.startsWith("/")
+                      ? <Link key={href} href={href} aria-label={`${product.title}: ${label}`}>{label}</Link>
+                      : <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${product.title}: ${label}`}>{label}</a>)}
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+
+          <section id="experience" className="ruled" aria-label="Experience">
+            {jobs.map((job) => (
+              <article className="pair job" key={job.company}>
+                <div>
+                  <h2>{job.company}</h2>
+                  <p className="muted">{job.role}</p>
+                  <p className="muted">{job.period}</p>
+                </div>
+                <div>
+                  <p>{job.summary}</p>
+                  <ul>{job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+                  <p className="stack">{job.stack}</p>
                 </div>
               </article>
             ))}
-          </div>
-        </section>
+          </section>
 
-        <section id="about" className="about-section section-shell">
-          <div data-reveal>
-            <p className="eyebrow">About &amp; skills</p>
-            <h2>Clear interfaces, reliable delivery, and code teams can maintain.</h2>
-          </div>
-          <div className="about-content" data-reveal>
-            <p>I work across the interface, API, and database, shipping features end to end: approval workflows, Stripe billing, secure authentication, and LLM features with the Gemini API.</p>
-            <p>Based in Hyderabad, India. I am interested in full-time roles in Hyderabad or with remote teams.</p>
-            <div className="capabilities">
-              {capabilities.map((capability) => (
-                <div key={capability.label}>
-                  <strong>{capability.label}</strong>
-                  <div className="capability-tags">
-                    {capability.items.map((item) => (
-                      <span key={item} className="capability-tag">{item}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="contact-section">
-          <svg className="contact-motif" viewBox="0 0 200 300" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1">
-              <rect x="0.5" y="0.5" width="199" height="299" />
-              <line x1="100" y1="0" x2="100" y2="300" />
-              <line x1="0" y1="100" x2="200" y2="100" />
-              <line x1="0" y1="200" x2="200" y2="200" />
-              <path d="M0 0 A100 100 0 0 0 100 100" />
-              <path d="M200 200 A100 100 0 0 0 100 300" />
-              <clipPath id="motif-hatch"><rect x="100" y="100" width="100" height="100" /></clipPath>
-              <g clipPath="url(#motif-hatch)">
-                {Array.from({ length: 21 }, (_, i) => <line key={`h${i}`} x1={i * 10} y1="200" x2={100 + i * 10} y2="100" />)}
-              </g>
-              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line key={`v${i}`} x1={8 + i * 12} y1="200" x2={8 + i * 12} y2="300" />)}
-            </g>
-            <g fill="currentColor">
-              {Array.from({ length: 36 }, (_, i) => <circle key={`d${i}`} cx={112 + (i % 6) * 15} cy={12 + Math.floor(i / 6) * 15} r="1.2" />)}
-            </g>
-          </svg>
-          <div className="section-shell contact-inner" data-reveal>
+          <section id="skills" className="ruled pair" aria-label="Skills and tools">
             <div>
-              <p className="eyebrow">Contact</p>
-              <h2>Let&apos;s talk about the work your team is building.</h2>
-              <p>Open to full-time engineering opportunities in Hyderabad and remote teams worldwide.</p>
+              <h2>Skills</h2>
+              <dl className="lines">
+                {skills.map(({ label, items }) => <div key={label}><dt>{label}</dt><dd>{items}</dd></div>)}
+              </dl>
             </div>
+            <div>
+              <h2>Small tools</h2>
+              <ul className="lines">
+                {tools.map((tool) => (
+                  <li key={tool.title}>
+                    <strong>{tool.title}</strong>
+                    <p className="muted">{tool.description}</p>
+                    <div className="plain-links">
+                      <a href={tool.live} target="_blank" rel="noreferrer" aria-label={`${tool.title}: Open`}>Open</a>
+                      <a href={tool.source} target="_blank" rel="noreferrer" aria-label={`${tool.title}: Source`}>Source</a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <h2>Education</h2>
+              <div className="lines">
+                <div>
+                  <strong>B.Tech, Electronics and Communication Engineering</strong>
+                  <p className="muted">Lakireddy Bali Reddy College of Engineering, 2020</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="contact" className="ruled" aria-labelledby="contact-title">
+            <h2 id="contact-title">Hiring for a full-stack role?</h2>
+            <a className="contact-email" href={`mailto:${email}`}>{email}</a>
             <div className="contact-actions">
-              <div className="contact-email-row">
-                <a className="contact-email" href="mailto:balavardhanpula@gmail.com">
-                  balavardhanpula@gmail.com <Mail size={18} aria-hidden="true" />
-                </a>
-                <CopyEmailButton />
-              </div>
-              <div className="contact-links">
-                <a href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} /></a>
-                <a href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer">LinkedIn <Linkedin size={15} /></a>
-                <a href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer">GitHub <Github size={15} /></a>
+              <CopyEmailButton />
+              <div className="plain-links">
+                <a href={resume} target="_blank" rel="noreferrer">Resume</a>
+                <a href={linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href={github} target="_blank" rel="noreferrer">GitHub</a>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
     </>
   );
