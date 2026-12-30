@@ -17,9 +17,9 @@ const screenshots = [
 
 export default function VKartCaseStudy() {
   return (
-    <main className="case-study">
+    <main className="case-study" data-project="vkart">
       <div className="section-shell">
-        <Link className="back-link" href="/#projects"><ArrowLeft size={15} /> Back to selected work</Link>
+        <Link className="back-link" href="/#vkart"><ArrowLeft size={15} /> Back to the home page</Link>
         <header className="case-hero" data-reveal>
           <p className="eyebrow">Case study <span>/</span> AI Shopping Assistant &amp; E-commerce Platform</p>
           <h1>VKart</h1>
@@ -45,7 +45,7 @@ export default function VKartCaseStudy() {
         <section className="case-section case-section-wide" data-reveal><p className="eyebrow">06 <span>/</span> Interface details</p><h2>Designed to be explored.</h2><div className="case-gallery">{screenshots.slice(1).map((shot) => <figure className="case-image" key={shot.src}><Image src={shot.src} alt={shot.alt} width={2880} height={1800} sizes="(max-width: 760px) 100vw, 50vw" /><figcaption>{shot.label}</figcaption></figure>)}</div></section>
 
         <section className="case-section case-section-wide case-next" data-reveal><p className="eyebrow">07 <span>/</span> Security</p><h2>Secure by default.</h2><p>Auth is secured with cookie-based JWT, Google Sign-In, optional TOTP 2FA, CSRF protection, and rate limiting.</p><Link className="text-link" href="/#contact">Discuss the work <ArrowUpRight size={15} /></Link></section>
-        <div className="case-footer-link"><Link className="back-link" href="/#projects"><ArrowLeft size={15} /> Back to selected work</Link></div>
+        <div className="case-footer-link"><Link className="back-link" href="/#vkart"><ArrowLeft size={15} /> Back to the home page</Link></div>
       </div>
     </main>
   );

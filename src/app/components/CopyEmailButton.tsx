@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
 const email = "balavardhanpula@gmail.com";
@@ -19,10 +18,9 @@ export default function CopyEmailButton() {
   };
 
   return (
-    <button className="copy-email" type="button" onClick={copyEmail} aria-label="Copy email address">
-      {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-      <span>{copied ? "Copied" : "Copy"}</span>
-      <span className="sr-only" role="status" aria-live="polite">{copied ? "Email copied" : ""}</span>
+    <button className="copy-email" type="button" onClick={copyEmail}>
+      {copied ? "Copied" : "Copy address"}
+      <span className="sr-only" role="status" aria-live="polite">{copied ? "Email address copied" : ""}</span>
     </button>
   );
 }

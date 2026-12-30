@@ -7,26 +7,14 @@ export const size = {
 
 export const contentType = "image/png";
 
+/** The three bars from the header, one per project. */
 export default function Icon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: 16,
-          background: "#1d4ed8",
-          color: "#ffffff",
-          fontFamily: "Arial, sans-serif",
-          fontSize: 29,
-          fontWeight: 700,
-          letterSpacing: -1,
-        }}
-      >
-        BV
+      <div style={{ width: "100%", height: "100%", display: "flex", gap: 5, padding: "5px 3px" }}>
+        {["#e79a6c", "#a679d8", "#38a9b8"].map((colour) => (
+          <div key={colour} style={{ flex: 1, borderRadius: 4, background: colour }} />
+        ))}
       </div>
     ),
     size,

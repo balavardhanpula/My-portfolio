@@ -1,16 +1,14 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Mona_Sans } from "next/font/google";
 import Link from "next/link";
 import Header from "./components/Header";
 import SiteFooter from "./components/SiteFooter";
 import SmoothScroll from "./components/SmoothScroll";
 
-/** The width axis gives the very wide headlines and the plain body text from one file. */
-const archivo = Archivo({
+const monaSans = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-archivo",
-  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });
 
@@ -24,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = "https://balavardhan.dev";
 
 export const viewport: Viewport = {
-  themeColor: "#1b1c1e",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,16 +62,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const year = new Date().getFullYear();
-
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${monaSans.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased">
         <Link className="skip-link" href="/#projects">Skip to projects</Link>
         <SmoothScroll>
           <Header />
           {children}
-          <SiteFooter year={year} />
+          <SiteFooter />
         </SmoothScroll>
         <script
           type="application/ld+json"

@@ -1,25 +1,26 @@
-"use client";
+import CopyEmailButton from "./CopyEmailButton";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Github, Linkedin, Mail } from "lucide-react";
-
-/** The home page ends with its own contact section, so it has no footer. */
-export default function SiteFooter({ year }: { year: number }) {
-  if (usePathname() === "/") return null;
-
+/** Every page ends with the same contact section, in the three project colours. */
+export default function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="section-shell footer-inner">
-        <div>
-          <Link href="/#home" className="footer-name">Bala Vardhan Pula</Link>
-          <p>Full-Stack Developer, Hyderabad</p>
+    <footer className="site-footer" id="contact">
+      <section data-project="vkart" aria-labelledby="contact-title">
+        <h2 id="contact-title">If you’re hiring for a full‑stack role, I’d like to hear about it.</h2>
+        <p>Hyderabad, India. Open to remote.</p>
+      </section>
+      <div data-project="image-magic-pro">
+        <p className="footer-large">balavardhanpula<wbr />@gmail.com</p>
+        <div className="text-links">
+          <a href="mailto:balavardhanpula@gmail.com">Email me</a>
+          <CopyEmailButton />
         </div>
-        <p className="footer-note">© {year}</p>
-        <div className="footer-links">
-          <a href="mailto:balavardhanpula@gmail.com" aria-label="Email"><Mail size={17} /></a>
-          <a href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
-          <a href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
+      </div>
+      <div data-project="ping-pro">
+        <p className="footer-large">Resume, one page</p>
+        <div className="text-links">
+          <a href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+          <a href="https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/balavardhanpula" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
     </footer>

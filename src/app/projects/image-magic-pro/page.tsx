@@ -19,9 +19,9 @@ const screenshots = [
 
 export default function ImageMagicProCaseStudy() {
   return (
-    <main className="case-study">
+    <main className="case-study" data-project="image-magic-pro">
       <div className="section-shell">
-        <Link className="back-link" href="/#projects"><ArrowLeft size={15} /> Back to selected work</Link>
+        <Link className="back-link" href="/#image-magic-pro"><ArrowLeft size={15} /> Back to the home page</Link>
         <header className="case-hero" data-reveal>
           <p className="eyebrow">Case study <span>/</span> Private in-browser image studio</p>
           <h1>Image Magic Pro</h1>
@@ -123,7 +123,7 @@ export default function ImageMagicProCaseStudy() {
           </p>
           <Link className="text-link" href="/#contact">Discuss the work <ArrowUpRight size={15} /></Link>
         </section>
-        <div className="case-footer-link"><Link className="back-link" href="/#projects"><ArrowLeft size={15} /> Back to selected work</Link></div>
+        <div className="case-footer-link"><Link className="back-link" href="/#image-magic-pro"><ArrowLeft size={15} /> Back to the home page</Link></div>
       </div>
     </main>
   );

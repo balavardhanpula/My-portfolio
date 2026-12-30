@@ -1,70 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
-import CopyEmailButton from "./components/CopyEmailButton";
-import VKartScene from "./components/VKartScene";
+import type { ReactNode } from "react";
+import FitDemo from "./components/FitDemo";
+import ProjectPanels from "./components/ProjectPanels";
 
-const resume = "/Bala_Vardhan_Resume.pdf";
-const email = "balavardhanpula@gmail.com";
-const linkedIn = "https://www.linkedin.com/in/bala-vardhan-pula-753b011b9/";
 const github = "https://github.com/balavardhanpula";
 
-const products = [
-  {
-    id: "image-magic-pro",
-    title: "Image Magic Pro",
-    summary: "Photo studio that never uploads",
-    description: "I rebuilt a server app to run fully in the browser. It searches for the highest quality that fits a limit such as 50 KB, and one pipeline drives both preview and download.",
-    stack: "Next.js, TypeScript, Canvas API, WebAssembly, pdf-lib",
-    image: { src: "/img/image-magic-pro.webp", width: 2880, height: 1800, alt: "Image Magic Pro comparing a photo before and after compression" },
-    links: [
-      { label: "Case study", href: "/projects/image-magic-pro" },
-      { label: "Open the app", href: "https://img.balavardhan.dev/" },
-      { label: "Source", href: `${github}/image-magic-pro` },
-    ],
-  },
-  {
-    id: "ping-pro",
-    title: "Ping Pro",
-    summary: "Network check-up with no backend",
-    description: "It measures speed under load, WebRTC leaks, DNS speed and IPv6 readiness from the browser. Shared results travel inside the link itself.",
-    stack: "React, TypeScript, Vite, WebRTC, PWA",
-    image: { src: "/img/ping-pro.webp", width: 2880, height: 1800, alt: "Ping Pro showing connection scores and a globe" },
-    links: [
-      { label: "Run a check", href: "https://ping.balavardhan.dev/" },
-      { label: "Source", href: `${github}/myip-pro` },
-    ],
-  },
-];
+type ProjectLink = { label: string; href: string };
 
 const jobs = [
   {
     company: "HR Geckos",
     role: "Full-stack developer, remote",
     period: "October 2024 to now",
-    summary: "A multi-tenant platform where companies draft policies, approve them and collect signatures.",
-    highlights: [
-      "Approval workflow with version diffs, PDF generation, role-based access and an audit trail.",
-      "Stripe subscriptions, invoices and refunds, with verified webhooks and locking to prevent duplicate invoice numbers.",
-      "A background email worker with locking, retries and recovery for stalled jobs.",
+    summary: "I build a multi-tenant platform where companies draft policies, get them approved and collect signatures from their staff.",
+    points: [
+      { title: "Approvals", text: "Version comparison, PDF generation, role-based access and an audit trail." },
+      { title: "Payments", text: "Stripe subscriptions, invoices and refunds, with verified webhooks and locking so invoice numbers are never duplicated." },
+      { title: "Background email", text: "A worker with locking, retries and recovery for jobs that stall." },
     ],
-    stack: "React, Node.js, Express, MySQL, Stripe",
   },
   {
     company: "Tata Consultancy Services",
     role: "Full-stack developer",
     period: "December 2021 to June 2024",
-    summary: "Reusable React and Next.js interfaces and dashboards on REST APIs, with complex state in Redux.",
-    highlights: ["Faster pages through code splitting, lazy loading, memoization and caching."],
-    stack: "React, Next.js, TypeScript, Redux, REST APIs",
+    summary: "I built reusable React and Next.js interfaces and dashboards on top of REST APIs.",
+    points: [
+      { title: "Shared state", text: "Complex application state in Redux and custom hooks." },
+      { title: "Faster pages", text: "Code splitting, lazy loading, memoization and caching." },
+    ],
   },
 ];
 
 const skills = [
   { label: "Frontend", items: "React, Next.js, TypeScript, JavaScript, Redux, Tailwind CSS" },
-  { label: "Backend", items: "Node.js, Express, REST APIs, JWT, OAuth (Google Sign-In), RBAC, Webhooks, Socket.io" },
-  { label: "AI/LLM", items: "Gemini API, Embeddings, RAG, Vector Search (MongoDB Atlas), Prompt Engineering, Structured JSON Outputs" },
-  { label: "Data & Cloud", items: "MySQL, PostgreSQL/Supabase, MongoDB, Redis, AWS (S3, ECR, ECS), Docker, Git" },
+  { label: "Backend", items: "Node.js, Express, REST APIs, OAuth, JWT, RBAC, webhooks, Socket.io" },
+  { label: "Data and cloud", items: "MySQL, PostgreSQL, Supabase, MongoDB, Redis, AWS (S3, ECR, ECS), Docker, Git" },
+  { label: "AI", items: "Gemini API, embeddings, RAG, vector search, prompt engineering, structured JSON" },
   { label: "Payments", items: "Stripe, Razorpay" },
+  { label: "Education", items: "B.Tech, Electronics and Communication Engineering, Lakireddy Bali Reddy College of Engineering, 2020" },
 ];
 
 const tools = [
@@ -73,95 +47,139 @@ const tools = [
   { title: "Diff Pro", description: "Compare and merge text or files.", live: "https://diff.balavardhan.dev/", source: `${github}/Diff-Pro` },
 ];
 
+function Project({ id, title, summary, challenge, stack, links, children }: {
+  id: string;
+  title: string;
+  summary: string;
+  challenge: string;
+  stack: string;
+  links: ProjectLink[];
+  children: ReactNode;
+}) {
+  return (
+    <article className="project" id={id} data-project={id}>
+      <div className="stage">{children}</div>
+      <div className="project-text">
+        <div>
+          <h3>{title}</h3>
+          <p>{summary}</p>
+          <div className="text-links">
+            {links.map(({ label, href }) => href.startsWith("/")
+              ? <Link key={href} href={href} aria-label={`${title}: ${label}`}>{label}</Link>
+              : <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${title}: ${label}`}>{label}</a>)}
+          </div>
+        </div>
+        <p className="muted">{challenge}</p>
+        <p className="muted">{stack}</p>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="home">
-      <VKartScene />
-      <div className="content home-shell">
-        {products.map((product) => (
-          <article id={product.id} key={product.id}>
-            <div className="product-stage">
-              <Image {...product.image} alt={product.image.alt} sizes="(max-width: 820px) 90vw, 84vw" />
+    <main className="home shell" id="home">
+      <div className="opening">
+        <div className="intro">
+          <h1>Bala Vardhan Pula <span>Full-stack developer</span></h1>
+          <div>
+            <p>
+              I have more than four years of experience building production web apps with React, Next.js, Node.js and TypeScript. I work at <strong>HR Geckos</strong> on
+              policy approvals, e‑signatures and Stripe billing. Before that I was at <strong>Tata Consultancy Services</strong>.
+            </p>
+            <div className="text-links">
+              <a href="/Bala_Vardhan_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+              <a href="mailto:balavardhanpula@gmail.com">Email me</a>
+              <span className="muted">Open to full-time roles</span>
             </div>
-            <div className="pair">
-              <div>
-                <h2>{product.title}</h2>
-                <p className="muted">{product.summary}</p>
-              </div>
-              <div>
-                <p>{product.description}</p>
-                <p className="stack">{product.stack}</p>
-                <div className="plain-links">
-                  {product.links.map(({ label, href }) => href.startsWith("/")
-                    ? <Link key={href} href={href} aria-label={`${product.title}: ${label}`}>{label}</Link>
-                    : <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${product.title}: ${label}`}>{label}</a>)}
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
+          </div>
+        </div>
+        <ProjectPanels />
+      </div>
 
-        <section id="experience" className="ruled" aria-label="Experience">
-          {jobs.map((job) => (
-            <article className="pair job" key={job.company}>
+      <section className="section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div className="jobs">
+          {jobs.map(({ company, role, period, summary, points }) => (
+            <article className="job" key={company}>
               <div>
-                <h2>{job.company}</h2>
-                <p className="muted">{job.role}</p>
-                <p className="muted">{job.period}</p>
+                <h3>{company}</h3>
+                <p className="muted">{role}<br />{period}</p>
               </div>
               <div>
-                <p>{job.summary}</p>
-                <ul>{job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-                <p className="stack">{job.stack}</p>
+                <p className="job-summary">{summary}</p>
+                <ul>{points.map(({ title, text }) => <li key={title}><strong>{title}</strong><p className="muted">{text}</p></li>)}</ul>
               </div>
             </article>
           ))}
-        </section>
+        </div>
+      </section>
 
-        <section id="skills" className="ruled pair" aria-label="Skills and tools">
-          <div>
-            <h2>Skills</h2>
-            <dl className="lines">
-              {skills.map(({ label, items }) => <div key={label}><dt>{label}</dt><dd>{items}</dd></div>)}
-            </dl>
-          </div>
-          <div>
-            <h2>Small tools</h2>
-            <ul className="lines">
-              {tools.map((tool) => (
-                <li key={tool.title}>
-                  <strong>{tool.title}</strong>
-                  <p className="muted">{tool.description}</p>
-                  <div className="plain-links">
-                    <a href={tool.live} target="_blank" rel="noreferrer" aria-label={`${tool.title}: Open`}>Open</a>
-                    <a href={tool.source} target="_blank" rel="noreferrer" aria-label={`${tool.title}: Source`}>Source</a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <h2>Education</h2>
-            <div className="lines">
-              <div>
-                <strong>B.Tech, Electronics and Communication Engineering</strong>
-                <p className="muted">Lakireddy Bali Reddy College of Engineering, 2020</p>
+      <section className="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Work</h2>
+        <Project
+          id="vkart"
+          title="VKart"
+          summary="An online store with a shopping assistant. I designed and built all of it."
+          challenge="People can ask for “a gaming phone under 40,000 with a big battery”. The assistant searches the catalogue by meaning and explains its pick. If the model is slow or down, keyword search answers instead."
+          stack="React, Node.js, MongoDB Atlas, Gemini, Redis, Razorpay, Docker, AWS"
+          links={[
+            { label: "Case study", href: "/projects/vkart" },
+            { label: "Live store", href: "https://vkart.balavardhan.dev/" },
+            { label: "Code", href: `${github}/vkart` },
+          ]}
+        >
+          <Image className="window vkart-catalogue" src="/img/vkart-catalogue.webp" alt="VKart’s mobile phone listing with filters" width={2880} height={1800} sizes="(max-width: 860px) 1px, 1000px" />
+          <Image className="window vkart-assistant" src="/img/vkart-assistant.webp" alt="VKart’s assistant explaining why it picked a phone" width={954} height={1554} sizes="(max-width: 860px) 1px, 330px" />
+          <Image className="window vkart-phone" src="/img/vkart-phone-catalogue.webp" alt="VKart’s listing on a phone" width={1170} height={2532} sizes="(max-width: 860px) 45vw, 1px" />
+          <Image className="window vkart-phone" src="/img/vkart-phone-product.webp" alt="A VKart product page on a phone" width={1170} height={2532} sizes="(max-width: 860px) 45vw, 1px" />
+        </Project>
+        <Project
+          id="image-magic-pro"
+          title="Image Magic Pro"
+          summary="A photo editor that runs entirely in the browser, so files are never uploaded."
+          challenge="Application forms often want a photo under 50 KB. The app searches for the highest quality that fits the limit. The slider above runs the same kind of search on a sample picture, in your browser."
+          stack="Next.js, TypeScript, Canvas API, WebAssembly, pdf-lib"
+          links={[
+            { label: "Case study", href: "/projects/image-magic-pro" },
+            { label: "Open the app", href: "https://img.balavardhan.dev/" },
+            { label: "Code", href: `${github}/image-magic-pro` },
+          ]}
+        >
+          <FitDemo />
+        </Project>
+        <Project
+          id="ping-pro"
+          title="Ping Pro"
+          summary="A network check-up for speed, privacy, DNS and IPv6."
+          challenge="There is no backend, so there is nowhere to save a report. When someone shares their results, the whole report travels inside the link."
+          stack="React, TypeScript, Vite, WebRTC, PWA"
+          links={[
+            { label: "Run a check", href: "https://ping.balavardhan.dev/" },
+            { label: "Code", href: `${github}/myip-pro` },
+          ]}
+        >
+          <Image className="window ping-window" src="/img/ping-pro.webp" alt="Ping Pro showing a network address, a globe and connection scores" width={2880} height={1800} sizes="(max-width: 860px) 165vw, 1060px" />
+        </Project>
+      </section>
+
+      <section className="section skills" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl>{skills.map(({ label, items }) => <div key={label}><dt>{label}</dt><dd>{items}</dd></div>)}</dl>
+        <h2>Small tools</h2>
+        <ul>
+          {tools.map(({ title, description, live, source }) => (
+            <li key={title}>
+              <strong>{title}</strong>
+              <p className="muted">{description}</p>
+              <div className="text-links">
+                <a href={live} target="_blank" rel="noreferrer" aria-label={`${title}: Open`}>Open</a>
+                <a href={source} target="_blank" rel="noreferrer" aria-label={`${title}: Code`}>Code</a>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="ruled" aria-labelledby="contact-title">
-          <h2 id="contact-title">Hiring for a full-stack role?</h2>
-          <a className="contact-email" href={`mailto:${email}`}>{email}</a>
-          <div className="contact-actions">
-            <CopyEmailButton />
-            <div className="plain-links">
-              <a href={resume} target="_blank" rel="noreferrer">Resume</a>
-              <a href={linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href={github} target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </div>
-        </section>
-      </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
